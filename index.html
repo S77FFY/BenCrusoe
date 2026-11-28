@@ -4,12 +4,12 @@
   Copyright (c) 2026 Ben Stiff @ Room46.uk. All rights reserved.
   No copying, modification, rehosting or redistribution without permission.
 -->
-<html lang="en" data-build="BC·Ben Stiff @ Room46.uk·1.0.53·2026-11-22·4d2e489d">
+<html lang="en" data-build="BC·Ben Stiff @ Room46.uk·1.0.54·2026-11-28·b2c18133">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="app-repo" content="BenCrusoe">
-<meta name="app-version" content="1.0.53">
+<meta name="app-version" content="1.0.54">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -103,7 +103,7 @@ body.gold .cn{background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 55%,#
   <div id="rst">Reset island</div></div>
 <div id="camp"><header><span>CAMP</span><button id="cx" aria-label="Close">&times;</button></header><div id="clist"></div></div>
 <div id="fade"><span></span></div>
-<div id="ver">v1.0.53</div>
+<div id="ver">v1.0.54</div>
 <script>
 /* ===== helpers ===== */
 const TAU = Math.PI * 2;
@@ -145,7 +145,7 @@ function skyState(tod) {
 // HOME_URL: where an unofficial copy points people, e.g. 'https://s77ffy.github.io/BenCrusoe/'.
 const LOCK_HOST = '';
 const HOME_URL = '';
-const BUILD_TAG = 'BC·Ben Stiff @ Room46.uk·1.0.53·2026-11-22·4d2e489d';
+const BUILD_TAG = 'BC·Ben Stiff @ Room46.uk·1.0.54·2026-11-28·b2c18133';
 (function lockCheck() {
   try {
     if (!LOCK_HOST) return;
@@ -3543,7 +3543,7 @@ function brainBuildUI() {
   if (bUI) return bUI;
   const st = document.createElement('style');
   st.textContent = `#brn{position:fixed;left:0;right:0;bottom:0;z-index:9;max-height:52vh;display:flex;flex-direction:column;background:rgba(12,10,22,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,190,120,.4);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:0 14px max(10px,env(safe-area-inset-bottom))}
-#brn.on{transform:none}#brn header{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 6px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#ffb36b}
+#brn.on{transform:none}#brn,#brn *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation}#brow{flex:none;padding-top:6px}#brn header{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 6px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#ffb36b}
 #brn header button{background:none;border:0;color:#ffd9ac;font-size:22px;line-height:1;padding:2px 6px}
 #blog{flex:1;min-height:70px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:7px;padding:2px 0 8px}
 #blog .m{max-width:84%;padding:8px 11px;border-radius:14px;font-size:14.5px;line-height:1.35;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
@@ -3584,6 +3584,11 @@ function brainBuildUI() {
     r.onend = () => { BRAIN.rec = null; mic.classList.remove('live'); if (heard.trim()) { inp.value = ''; brainAsk(heard); } };
     try { r.start(); } catch (e) { BRAIN.rec = null; mic.classList.remove('live'); }
   };
+  // iPhone: make sure a tap really focuses the box, and keep the sheet above the keyboard
+  const inp = d.querySelector('#bq');
+  inp.addEventListener('touchend', e => { e.stopPropagation(); if (document.activeElement !== inp) { e.preventDefault(); inp.focus(); } }, { passive: false });
+  const vv = window.visualViewport;
+  if (vv) { const fit = () => { const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); d.style.bottom = kb + 'px'; d.style.maxHeight = Math.max(200, vv.height * .62) + 'px'; brainScroll(); }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
   return d;
 }
 function brainLog(who, text, sys) {
@@ -3867,7 +3872,7 @@ function unlockAll() {
 }
 
 /* ===== main: state, Ben's behaviour, UI, loop ===== */
-const VERSION = '1.0.53';
+const VERSION = '1.0.54';
 let SAVE_KEY = 'bencrusoe.v1';
 const $ = id => document.getElementById(id);
 const glc = $('gl'), fxc = $('fx'), c = fxc.getContext('2d');
